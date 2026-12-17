@@ -36,7 +36,7 @@
 #include "FastNoise.generated.h"
 
 UENUM(BlueprintType)
-enum class ENoiseType : uint8
+enum class EFastNoiseType : uint8
 {
 	Value,
 	ValueFractal,
@@ -129,7 +129,7 @@ struct FFNNoiseParams
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = FNoiseParams)
 	EInterp NoiseInterp;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = FNoiseParams)
-	ENoiseType NoiseType;
+	EFastNoiseType NoiseType;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = FNoiseParams)
 	float NoiseFrequency;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = FNoiseParams)
@@ -150,7 +150,7 @@ struct FFNNoiseParams
 	FFNNoiseParams()
 		: Seed(0)
 		, NoiseInterp(EInterp::InterpQuintic)
-		, NoiseType(ENoiseType::Simplex)
+		, NoiseType(EFastNoiseType::Simplex)
 		, NoiseFrequency(20.0f)
 		, NoiseFractalType(EFractalType::FBM)
 		, FractalLacunarity(2.0f)
@@ -161,7 +161,7 @@ struct FFNNoiseParams
 		, PositionWarpFrequency(0.01f)
 	{}
 
-	FFNNoiseParams(int32 inSeed, EInterp inInterp = EInterp::InterpQuintic, ENoiseType inNoiseType = ENoiseType::Simplex, float inNoiseFrequency = 20.f,
+	FFNNoiseParams(int32 inSeed, EInterp inInterp = EInterp::InterpQuintic, EFastNoiseType inNoiseType = EFastNoiseType::Simplex, float inNoiseFrequency = 20.f,
 					EFractalType inFractalType = EFractalType::FBM, float inFractalLacunarity = 2.f, float inFractalGain = 0.5f, int32 inFractalOctaves = 2,
 					EPositionWarpType inPositionWarpType = EPositionWarpType::Fractal, float inPositionWarpAmp = 30.f, float inPositionWarpFrequency = 0.01f)
 		: Seed(inSeed)
@@ -208,7 +208,7 @@ public:
 
 	// Sets noise return type of GetNoise(...)
 	// Default: Simplex
-	void SetNoiseType(ENoiseType noiseType) { m_noiseType = noiseType; }
+	void SetNoiseType(EFastNoiseType noiseType) { m_noiseType = noiseType; }
 
 	// Sets octave count for all fractal noise types
 	// Default: 3
@@ -290,9 +290,9 @@ public:
 
 		switch (m_noiseType)
 		{
-		case ENoiseType::Value:
+		case EFastNoiseType::Value:
 			return SingleValue(0, x, y);
-		case ENoiseType::ValueFractal:
+		case EFastNoiseType::ValueFractal:
 			switch (m_fractalType)
 			{
 			case EFractalType::FBM:
@@ -304,9 +304,9 @@ public:
 			default:
 				return 0.0f;
 			}
-		case ENoiseType::Gradient:
+		case EFastNoiseType::Gradient:
 			return SingleGradient(0, x, y);
-		case ENoiseType::GradientFractal:
+		case EFastNoiseType::GradientFractal:
 			switch (m_fractalType)
 			{
 			case EFractalType::FBM:
@@ -318,9 +318,9 @@ public:
 			default:
 				return 0.0f;
 			}
-		case ENoiseType::Simplex:
+		case EFastNoiseType::Simplex:
 			return SingleSimplex(0, x, y);
-		case ENoiseType::SimplexFractal:
+		case EFastNoiseType::SimplexFractal:
 			switch (m_fractalType)
 			{
 			case EFractalType::FBM:
@@ -332,7 +332,7 @@ public:
 			default:
 				return 0.0f;
 			}
-		case ENoiseType::Cellular:
+		case EFastNoiseType::Cellular:
 			switch (m_cellularReturnType)
 			{
 			case ECellularReturnType::CellValue:
@@ -342,7 +342,7 @@ public:
 			default:
 				return SingleCellular2Edge(x, y);
 			}
-		case ENoiseType::WhiteNoise:
+		case EFastNoiseType::WhiteNoise:
 			return GetWhiteNoise(x, y);
 		default:
 			return 0.0f;
@@ -417,9 +417,9 @@ public:
 
 		switch (m_noiseType)
 		{
-		case ENoiseType::Value:
+		case EFastNoiseType::Value:
 			return SingleValue(0, x, y, z);
-		case ENoiseType::ValueFractal:
+		case EFastNoiseType::ValueFractal:
 			switch (m_fractalType)
 			{
 			case EFractalType::FBM:
@@ -431,9 +431,9 @@ public:
 			default:
 				return 0.0f;
 			}
-		case ENoiseType::Gradient:
+		case EFastNoiseType::Gradient:
 			return SingleGradient(0, x, y, z);
-		case ENoiseType::GradientFractal:
+		case EFastNoiseType::GradientFractal:
 			switch (m_fractalType)
 			{
 			case EFractalType::FBM:
@@ -445,9 +445,9 @@ public:
 			default:
 				return 0.0f;
 			}
-		case ENoiseType::Simplex:
+		case EFastNoiseType::Simplex:
 			return SingleSimplex(0, x, y, z);
-		case ENoiseType::SimplexFractal:
+		case EFastNoiseType::SimplexFractal:
 			switch (m_fractalType)
 			{
 			case EFractalType::FBM:
@@ -459,7 +459,7 @@ public:
 			default:
 				return 0.0f;
 			}
-		case ENoiseType::Cellular:
+		case EFastNoiseType::Cellular:
 			switch (m_cellularReturnType)
 			{
 			case ECellularReturnType::CellValue:
@@ -469,7 +469,7 @@ public:
 			default:
 				return SingleCellular2Edge(x, y, z);
 			}
-		case ENoiseType::WhiteNoise:
+		case EFastNoiseType::WhiteNoise:
 			return GetWhiteNoise(x, y, z);
 		default:
 			return 0.0f;
@@ -507,7 +507,7 @@ protected:
 	int m_seed = 1337;
 	float m_frequency = 0.01f;
 	EInterp m_interp = EInterp::InterpQuintic;
-	ENoiseType m_noiseType = ENoiseType::Simplex;
+	EFastNoiseType m_noiseType = EFastNoiseType::Simplex;
 
 	EPositionWarpType m_positionWarpType = EPositionWarpType::None;
 

@@ -17,7 +17,7 @@ UUFNBlueprintFunctionLibrary::UUFNBlueprintFunctionLibrary(const class FObjectIn
 {
 }
 
-UUFNNoiseGenerator* UUFNBlueprintFunctionLibrary::CreateNoiseGenerator(UObject* outer, ENoiseType noiseType, ECellularDistanceFunction cellularDistanceFunction, ECellularReturnType cellularReturnType, EFractalType fractalType, EInterp interpolation, int32 seed, int32 octaves, float frequency, float lacunarity, float fractalGain)
+UUFNNoiseGenerator* UUFNBlueprintFunctionLibrary::CreateNoiseGenerator(UObject* outer, EFastNoiseType noiseType, ECellularDistanceFunction cellularDistanceFunction, ECellularReturnType cellularReturnType, EFractalType fractalType, EInterp interpolation, int32 seed, int32 octaves, float frequency, float lacunarity, float fractalGain)
 {
 	UFastNoise* NoiseGen = NewObject<UFastNoise>(outer);
 
@@ -144,16 +144,16 @@ UUFNNoiseGenerator* UUFNBlueprintFunctionLibrary::CreateSimpleNoiseGenerator(UOb
 	switch (noiseType)
 	{
 	case ESimpleNoiseType::SimpleGradient:
-		NoiseGen->SetNoiseType(ENoiseType::Gradient);
+		NoiseGen->SetNoiseType(EFastNoiseType::Gradient);
 		break;
 	case ESimpleNoiseType::SimpleSimplex:
-		NoiseGen->SetNoiseType(ENoiseType::Simplex);
+		NoiseGen->SetNoiseType(EFastNoiseType::Simplex);
 		break;
 	case ESimpleNoiseType::SimpleValue:
-		NoiseGen->SetNoiseType(ENoiseType::Value);
+		NoiseGen->SetNoiseType(EFastNoiseType::Value);
 		break;
 	case ESimpleNoiseType::SimpleWhiteNoise:
-		NoiseGen->SetNoiseType(ENoiseType::WhiteNoise);
+		NoiseGen->SetNoiseType(EFastNoiseType::WhiteNoise);
 		break;
 	}
 
@@ -171,13 +171,13 @@ UUFNNoiseGenerator* UUFNBlueprintFunctionLibrary::CreateFractalNoiseGenerator(UO
 	switch (noiseType)
 	{
 	case EFractalNoiseType::FractalGradient:
-		NoiseGen->SetNoiseType(ENoiseType::GradientFractal);
+		NoiseGen->SetNoiseType(EFastNoiseType::GradientFractal);
 		break;
 	case EFractalNoiseType::FractalSimplex:
-		NoiseGen->SetNoiseType(ENoiseType::SimplexFractal);
+		NoiseGen->SetNoiseType(EFastNoiseType::SimplexFractal);
 		break;
 	case EFractalNoiseType::FractalValue:
-		NoiseGen->SetNoiseType(ENoiseType::ValueFractal);
+		NoiseGen->SetNoiseType(EFastNoiseType::ValueFractal);
 		break;
 	}
 
@@ -196,7 +196,7 @@ UUFNNoiseGenerator* UUFNBlueprintFunctionLibrary::CreateCellularNoiseGenerator(U
 {
 	UFastNoise* NoiseGen = NewObject<UFastNoise>(outer);
 
-	NoiseGen->SetNoiseType(ENoiseType::Cellular);
+	NoiseGen->SetNoiseType(EFastNoiseType::Cellular);
 	NoiseGen->SetSeed(seed);
 	NoiseGen->SetFrequency(frequency);
 	NoiseGen->SetCellularDistanceFunction(cellularDistanceFunction);
